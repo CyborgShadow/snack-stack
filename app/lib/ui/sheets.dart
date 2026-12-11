@@ -149,7 +149,7 @@ Widget startSheet(BuildContext c, Game g) {
         offset: const Offset(0, -10),
         child: Text('Hamster Slide Puzzle', textAlign: TextAlign.center, style: fredoka(small ? 19 : 23, accent)),
       ),
-      stat(c, 'Biscuit the hamster smells a sunflower seed. Slide the snacks out of the way!', align: TextAlign.center),
+      stat(c, 'Peanut the hamster smells a sunflower seed. Slide the snacks out of the way!', align: TextAlign.center),
       SizedBox(
         width: double.infinity,
         child: Btn('Play', hot: true, fontSize: 20, minHeight: 56, onTap: g.playPressed),
@@ -179,16 +179,16 @@ Widget howSheet(BuildContext c, Game g) {
   return SheetCard(
     children: [
       h2(c, 'How to play'),
-      rule(const Hamster(size: 48), 'Get Biscuit onto the sunflower seed.'),
+      rule(const Hamster(size: 48), 'Get Peanut onto the sunflower seed.'),
       rule(
         Svg(snackSvg(2, 1, 1), width: 48, height: 24),
-        'Swipe any snack, or Biscuit, and it slides until it bumps into something. No stopping halfway!',
+        'Swipe any snack, or Peanut, and it slides until it bumps into something. No stopping halfway!',
       ),
       rule(Svg(pebbleSvg, width: 48, height: 48), 'Pebbles and the burrow walls never move. Use them as stoppers.'),
       rule(stars(3, size: 15), 'Match the best path for three stars. Any finish earns at least one.'),
       rule(
         LineIcon('undo', color: p.ink, size: 30),
-        'Stuck? Undo, restart, or tap Hint and Biscuit will point the way.',
+        'Stuck? Undo, restart, or tap Hint and Peanut will point the way.',
       ),
       Text(
         'On a keyboard: tap a snack, then use the arrow keys. Z undoes, H hints.',
@@ -210,7 +210,7 @@ Widget winSheet(BuildContext c, Game g) {
       h2(c, daily ? 'Daily snack done!' : 'Level ${s.level} done!', align: TextAlign.center),
       stars(g.winStars, size: small ? 38 : 46),
       stat(c, g.winNote + (g.winRecord ? ' A new personal best!' : ''), align: TextAlign.center),
-      if (daily && g.p.streak > 1) stat(c, '${g.p.streak}-day streak. Biscuit is impressed.', align: TextAlign.center),
+      if (daily && g.p.streak > 1) stat(c, '${g.p.streak}-day streak. Peanut is impressed.', align: TextAlign.center),
       SizedBox(
         width: double.infinity,
         child: pair(

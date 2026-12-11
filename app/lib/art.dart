@@ -1,4 +1,4 @@
-// All of Snack Stack's art: original SVG drawings of Biscuit the hamster, the
+// All of Snack Stack's art: original SVG drawings of Peanut the hamster, the
 // sunflower seed, pebbles and the snacks. Drawn on a 100-unit grid per cell.
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -6,7 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 const _ink = '#2a1442';
 const _sw = 'stroke="$_ink" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
 
-/// Biscuit's faces.
+/// Peanut's faces.
 enum Mood { idle, happy, munch, sleepy, worried }
 
 String hamsterSvg(Mood mood) {

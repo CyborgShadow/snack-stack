@@ -62,7 +62,7 @@ class _BoardState extends State<Board> with TickerProviderStateMixin {
     final children = <Widget>[];
     // bedding cells
     children.add(Positioned.fill(child: CustomPaint(painter: _Bedding(pz, cell, pad, p))));
-    // seed (hidden under Biscuit once eaten)
+    // seed (hidden under Peanut once eaten)
     final sx = pad + (pz.seedCell % pz.w) * cell, sy = pad + (pz.seedCell ~/ pz.w) * cell;
     if (!c.done) {
       children.add(
@@ -116,7 +116,7 @@ class _BoardState extends State<Board> with TickerProviderStateMixin {
         ),
       );
     }
-    // snacks, then Biscuit on top
+    // snacks, then Peanut on top
     final hint = g.hintMove;
     for (final i in [for (var k = 1; k < pz.shapes.length; k++) k, 0]) {
       final r = rectOf(i);
@@ -141,7 +141,7 @@ class _BoardState extends State<Board> with TickerProviderStateMixin {
             blocked: g.fx?.blocked ?? false,
             reduce: reduce,
             child: Semantics(
-              label: i == 0 ? 'Biscuit the hamster' : snackName(s.w, s.h, i),
+              label: i == 0 ? 'Peanut the hamster' : snackName(s.w, s.h, i),
               selected: g.selected == i,
               child: Stack(
                 clipBehavior: Clip.none,

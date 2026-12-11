@@ -268,7 +268,7 @@ class _BouncyState extends State<Bouncy> with SingleTickerProviderStateMixin {
   );
 }
 
-/// Biscuit bobbing gently forever (title and win screens).
+/// Peanut bobbing gently forever (title and win screens).
 class Bob extends StatefulWidget {
   final double size;
   final Mood mood;

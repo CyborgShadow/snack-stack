@@ -1,15 +1,15 @@
 # Snack Stack design notes
 
-**Rule:** a move slides one piece (a snack or Biscuit) in one direction until it
+**Rule:** a move slides one piece (a snack or Peanut) in one direction until it
 touches a wall, a pebble or another piece. Pieces never stop halfway. The level is
-solved when Biscuit is on the seed.
+solved when Peanut is on the seed.
 
 This is deliberately different from slide-any-distance block puzzles: you can't
 park a piece where you like, so pebbles and other snacks are your stoppers.
 
 **Generator:** fill a W×H board with pebbles and random snacks (1×1 berries, 2×1
 carrots, pea pods and bananas, 3×1 corn and baguettes, 2×2 cheese and waffles) until
-a set number of cells are empty, put Biscuit on a random free cell, then run a
+a set number of cells are empty, put Peanut on a random free cell, then run a
 breadth-first search for the shortest solution. Accept the fill when the length is in
 the level's range and at least one snack has to move. Same-size snacks are
 interchangeable in the search, which keeps it small.

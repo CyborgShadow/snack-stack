@@ -143,7 +143,7 @@ class SlideFx {
   SlideFx(this.piece, this.dir, this.id, {this.blocked = false});
 }
 
-const _cheers = ['Zoom!', 'Nice push.', 'Out of the way, snack!', 'Ooh, getting closer.', 'Biscuit approves.', 'Tidy!'];
+const _cheers = ['Zoom!', 'Nice push.', 'Out of the way, snack!', 'Ooh, getting closer.', 'Peanut approves.', 'Tidy!'];
 
 class Game extends ChangeNotifier {
   Play? s;
@@ -214,7 +214,7 @@ class Game extends ChangeNotifier {
     selected = 0;
     mood = Mood.idle;
     msg = level == 1
-        ? 'Swipe a snack. It slides until it bumps into something. Get Biscuit to the seed!'
+        ? 'Swipe a snack. It slides until it bumps into something. Get Peanut to the seed!'
         : 'Level $level. Best path: ${pz.par} moves.';
     save();
     notifyListeners();
@@ -285,7 +285,7 @@ class Game extends ChangeNotifier {
       if (wasHint) {
         msg = 'That\'s the one!';
       } else if (piece == 0 && left == 1) {
-        msg = 'Biscuit zooms until something gets in the way.';
+        msg = 'Peanut zooms until something gets in the way.';
       } else if (_rnd.nextDouble() < .25) {
         msg = _cheers[_rnd.nextInt(_cheers.length)];
       }
@@ -356,7 +356,7 @@ class Game extends ChangeNotifier {
     if (idx >= 0 && idx < sol.length) {
       next = _matchPiece(c, sol[idx]);
     } else {
-      msg = 'Biscuit is thinking...';
+      msg = 'Peanut is thinking...';
       notifyListeners();
       await Future<void>.delayed(const Duration(milliseconds: 30));
       final path = c.pz.solve(c.pos, cap: 60000);
@@ -376,7 +376,7 @@ class Game extends ChangeNotifier {
     mood = Mood.happy;
     moodPulse++;
     msg = next.p == 0
-        ? 'Try sending Biscuit ${_dirName[next.dir]}.'
+        ? 'Try sending Peanut ${_dirName[next.dir]}.'
         : 'Try sliding the glowing snack ${_dirName[next.dir]}.';
     sound.play('hint');
     notifyListeners();

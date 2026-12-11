@@ -2,8 +2,8 @@
 
 Play it: **https://cyborgshadow.github.io/snack-stack/**
 
-Biscuit the hamster smells a sunflower seed. Swipe a snack and it slides until it
-bumps into something. Clear a path and land Biscuit on the seed.
+Peanut the hamster smells a sunflower seed. Swipe a snack and it slides until it
+bumps into something. Clear a path and land Peanut on the seed.
 
 - No ads, no accounts, no tracking. Progress stays on your device.
 - Endless levels made by a puzzle generator: every level is checked by a solver,
