@@ -307,3 +307,63 @@ class _BobState extends State<Bob> with SingleTickerProviderStateMixin {
     );
   }
 }
+
+/// Small rounded "back" button: a drawn left chevron and a short label.
+/// Used for "All games" on the title screen (web) and "Menu" while playing.
+class BackPill extends StatelessWidget {
+  final String text;
+  final String label;
+  final VoidCallback onTap;
+  const BackPill(this.text, {super.key, required this.label, required this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    final p = Pal.of(context);
+    // 41 + the 3px drop shadow gives a 44px tall tap target.
+    return Press(
+      onTap: onTap,
+      color: p.surf,
+      shadow: p.line,
+      radius: 999,
+      label: label,
+      minHeight: 41,
+      padding: const EdgeInsets.fromLTRB(11, 0, 14, 0),
+      child: ExcludeSemantics(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 44 - 25),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CustomPaint(size: const Size(9, 14), painter: Chevron(p.ink)),
+              const SizedBox(width: 7),
+              Text(text, maxLines: 1, style: fredoka(16, p.ink, height: 1)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Left-pointing chevron, drawn so no font glyph is needed.
+class Chevron extends CustomPainter {
+  final Color color;
+  Chevron(this.color);
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawPath(
+      Path()
+        ..moveTo(size.width - 1.5, 1.5)
+        ..lineTo(1.5, size.height / 2)
+        ..lineTo(size.width - 1.5, size.height - 1.5),
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.6
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant Chevron old) => old.color != color;
+}

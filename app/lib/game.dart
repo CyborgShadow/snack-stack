@@ -478,6 +478,13 @@ class Game extends ChangeNotifier {
 
   void click() => sound.play('click');
 
+  /// Back to the title screen. The current burrow stays as it is, so Play picks it up again.
+  void goHome() {
+    sheet = Sheet.start;
+    save();
+    notifyListeners();
+  }
+
   /// The title screen's Play button (also unlocks audio on the web).
   void playPressed() {
     sound.start();

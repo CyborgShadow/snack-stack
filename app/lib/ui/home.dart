@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../art.dart';
 import '../engine.dart' show difficultyOf;
@@ -11,6 +13,11 @@ import 'board.dart';
 import 'sheets.dart';
 import 'theme.dart';
 import 'widgets.dart';
+
+/// Shows the "All games" link on the title screen. Only the web version links
+/// back to the website; tests can turn it on to check the layout.
+bool showAllGamesLink = kIsWeb;
+const studioUrl = 'https://cyborgshadow.com/';
 
 const cloudSvg =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60"><path d="M20 50 Q0 50 6 36 Q4 22 22 24 Q28 6 50 12 Q66 0 80 16 Q104 12 104 32 Q120 38 108 50Z" fill="#000"/></svg>';
@@ -52,6 +59,8 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
         g.playPressed();
       } else if (g.sheet != Sheet.none) {
         g.close();
+      } else {
+        _toMenu();
       }
       return KeyEventResult.handled;
     }
@@ -87,6 +96,11 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     return KeyEventResult.ignored;
   }
 
+  void _toMenu() {
+    g.click();
+    g.goHome();
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = Pal.of(context);
@@ -97,10 +111,20 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     final wide = !narrow || landscapeShort;
     final pad = mq.padding;
     final edge = narrow ? 8.0 : 16.0;
-    final headerH = narrow ? 40.0 : 48.0;
+    final headerH = narrow ? 44.0 : 48.0;
     final top = math.max(narrow ? 8.0 : 12.0, pad.top);
     final hh = top + headerH;
     final s = g.s;
+    final onTitle = g.sheet == Sheet.start;
+    final Widget? back = !onTitle
+        ? BackPill('Menu', label: 'Back to menu', onTap: _toMenu)
+        : showAllGamesLink
+        ? BackPill(
+            'All games',
+            label: 'Back to all games on cyborgshadow.com',
+            onTap: () => launchUrl(Uri.parse(studioUrl), webOnlyWindowName: '_self'),
+          )
+        : null;
 
     // The header keeps its size under huge system text so the title and buttons still fit.
     final header = MediaQuery.withClampedTextScaling(
@@ -114,21 +138,25 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
               height: headerH,
               child: Row(
                 children: [
-                  Hamster(size: narrow ? 38 : 48),
-                  const SizedBox(width: 8),
+                  if (back != null) ...[back, SizedBox(width: narrow ? 8 : 14)],
+                  if (back == null || !narrow) ...[Hamster(size: narrow ? 38 : 48), const SizedBox(width: 8)],
                   Expanded(
-                    child: Text(
-                      'Snack Stack',
-                      maxLines: 1,
-                      overflow: TextOverflow.fade,
-                      softWrap: false,
-                      style: fredoka(
-                        narrow ? (w <= 360 ? 24 : 26) : 40,
-                        p.ink,
-                        height: 1.05,
-                      ).copyWith(letterSpacing: -0.5),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        'Snack Stack',
+                        maxLines: 1,
+                        softWrap: false,
+                        style: fredoka(
+                          narrow ? (w <= 360 ? 24 : 26) : 40,
+                          p.ink,
+                          height: 1.05,
+                        ).copyWith(letterSpacing: -0.5),
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 8),
                   IcoBtn(
                     g.soundOn ? 'soundOn' : 'soundOff',
                     label: g.soundOn ? 'Mute sound' : 'Turn sound on',
@@ -277,7 +305,8 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     final content = Padding(
       padding: EdgeInsets.fromLTRB(
         math.max(edge, pad.left),
-        hh + (narrow ? 10 : 14),
+        // The narrow header grew 4px for the back button's tap target; the gap below shrinks to match.
+        hh + (narrow ? 6 : 14),
         math.max(edge, pad.right),
         math.max(narrow ? 10 : 16, pad.bottom + 6),
       ),

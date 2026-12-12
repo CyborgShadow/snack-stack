@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:snack_stack/game.dart';
 import 'package:snack_stack/main.dart';
+import 'package:snack_stack/ui/home.dart' show showAllGamesLink;
 
 const devices = <String, (Size, double, EdgeInsets)>{
   'small320': (Size(320, 568), 1.0, EdgeInsets.only(top: 20)),
@@ -35,6 +36,8 @@ Future<void> loadFonts() async {
 void main() {
   final shots = Platform.environment['SHOTS'] == '1';
   setUpAll(loadFonts);
+  // The web build shows the "All games" link on the title screen; check its layout too.
+  showAllGamesLink = true;
 
   for (final e in devices.entries) {
     for (final dark in [false, true]) {
@@ -80,10 +83,36 @@ void main() {
           }
         }
 
+        void tapTarget(String text) {
+          final box = tester.getSize(find.ancestor(of: find.text(text), matching: find.byType(GestureDetector)).first);
+          expect(box.width >= 44 && box.height >= 44, isTrue, reason: '${e.key} "$text" is $box');
+        }
+
         await shot('1-start');
+        expect(find.text('All games'), findsOneWidget);
+        expect(find.text('Menu'), findsNothing);
+        expect(find.bySemanticsLabel('Back to all games on cyborgshadow.com'), findsOneWidget);
+        tapTarget('All games');
         g.sheet = Sheet.none;
         g.notifyListeners();
         await shot('2-game');
+        expect(find.text('All games'), findsNothing);
+        expect(find.bySemanticsLabel('Back to menu'), findsOneWidget);
+        tapTarget('Menu');
+        // Menu goes back to the title screen and Play picks up the same burrow.
+        final before = g.s;
+        await tester.tap(find.text('Menu'));
+        await tester.pump();
+        expect(g.sheet, Sheet.start);
+        await tester.pump(const Duration(milliseconds: 400));
+        g.p.seenHow = true;
+        await tester.ensureVisible(find.text('Play'));
+        await tester.pump();
+        await tester.tap(find.text('Play'));
+        await tester.pump();
+        expect(g.sheet, Sheet.none);
+        expect(identical(g.s, before), isTrue);
+        await tester.pump(const Duration(milliseconds: 400));
         await tester.runAsync(g.hint);
         await shot('3-hint');
         for (final s in [Sheet.drawer, Sheet.how, Sheet.levels, Sheet.stats]) {
